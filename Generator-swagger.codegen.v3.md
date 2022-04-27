@@ -84,6 +84,31 @@ Pozwala na modyfikacje szablonów wykorzystywanych przez generator.
 
 Modyfikowanie szablonów: [Link](Modyfikowanie-szablonów-swagger.codegen.v3)
 
+### ♠ Konfiguracja URL dla API klienta
+
+Dobrze jest skonfigurowanie projektu aby nie skanował domyślnie wygenerowanych komponentów Api lub zmodyfikowanie szablonów generowania. Jest to konieczne do uniknięcia błędu powodowanego tworzeniem wielu _Bean_ o tym samym typie.
+
+```java
+@Configuration
+public class MyApiConfig {
+
+    @Value("${api.client.url}")
+    private String apiUrl;
+
+    @Bean
+    ApiClient myApiClient(@Autowired RestTemplate restTemplate){
+        ApiClient apiClient = new ApiClient(restTemplate);
+        apiClient.setBasePath(apiUrl);
+        return apiClient;
+    }
+
+    @Bean
+    MyApi myApi(ApiClient myApiClient){
+        return new MyApi(myApiClient);
+    }
+}
+```
+
 ## Błędy
 Przy generowaniu może się pojawić błąd dotyczący `com.github.jknack.handlebars`
 

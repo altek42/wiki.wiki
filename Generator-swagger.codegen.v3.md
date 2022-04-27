@@ -1,44 +1,106 @@
-# Podstawowa konfiguracja maven-plugin
+# Info
 
-```xml__
+## Przydatne linki
+| Link | Opis |
+| --- | --- |
+| https://github.com/swagger-api/swagger-codegen/tree/3.0.0 | Dokumentacja generatora
 
+
+# Konfiguracja maven-plugin
+
+```xml
 <build>
-        <plugins>
-            <plugin>
-                <groupId>io.swagger.codegen.v3</groupId>
-                <artifactId>swagger-codegen-maven-plugin</artifactId>
-                <version>3.0.33</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>generate</goal>
-                        </goals>
-                        <configuration>
-                            <inputSpec>
-                                ${project.basedir}/../../openapi/VatApi.yaml
-                            </inputSpec>
-                            <templateDirectory>
-                                ${project.basedir}/../../openapi/template/spring
-                            </templateDirectory>
-                            <language>spring</language>
-                            <apiPackage>pl.gov.mf.ais.vat.openapi.core.api</apiPackage>
-                            <modelPackage>pl.gov.mf.ais.vat.openapi.core.model</modelPackage>
-                            <supportingFilesToGenerate>
-                                ApiUtil.java
-                            </supportingFilesToGenerate>
-                            <typeMappings>
-                                <typeMapping>Double=java.math.BigDecimal</typeMapping>
-                            </typeMappings>
-                            <configOptions>
-                                <useTags>true</useTags>
-                                <java8>true</java8>
-                                <dateLibrary>java8-localdatetime</dateLibrary>
-                                <delegatePattern>true</delegatePattern>
-                            </configOptions>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
+    <plugins>
+        <plugin>
+            <groupId>io.swagger.codegen.v3</groupId>
+            <artifactId>swagger-codegen-maven-plugin</artifactId>
+            <version>3.0.33</version>
+            <executions>
+                <execution>
+                    <goals>
+                        <goal>generate</goal>
+                    </goals>
+                    <configuration>
+                        <inputSpec>
+                            ${project.basedir}/../../openapi/api.yaml
+                        </inputSpec>
+                        <language>spring</language>
+                        <apiPackage>{{PATH_PACKAGE}}.api</apiPackage>
+                        <modelPackage>{{PATH_PACKAGE}}.model</modelPackage>
+                        <generateSupportingFiles>false</generateSupportingFiles>
+                        <generateApiTests>false</generateApiTests>
+                        <generateModelTests>false</generateModelTests>
+                        <generateApiDocumentation>false</generateApiDocumentation>
+                        <generateModelDocumentation>false</generateModelDocumentation>
+                        <configOptions>
+                            <useTags>true</useTags>
+                            <java8>true</java8>
+                            <dateLibrary>java8-localdatetime</dateLibrary>
+                            <delegatePattern>true</delegatePattern>
+                        </configOptions>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+</build>
 ```
+
+## Dodatkowe opcje:
+
+### ♠ Typy generatorów
+
+Poszczególne opcje należy zmienić w znaczniku `configuration`
+
+| Language | Library | Opis |
+| --- | --- | --- |
+| spring |  | Generator serwerowy - tworzący endpointy
+| java | resttemplate | Generator klient - tworzący api klienckie
+
+### ♠ Mapowanie typów _Swagger_ na klasy _Java_
+```xml
+<configuration>
+  ...
+  <typeMappings>
+      <typeMapping>Double=java.math.BigDecimal</typeMapping>
+  </typeMappings>
+  ...
+</configuration>
+```
+
+### ♠ Wskazanie folderu z plikami `template`
+
+Pozwala na modyfikacje szablonów wykorzystywanych przez generator.
+
+```xml
+<configuration>
+  ...
+  <templateDirectory>
+      ${project.basedir}/../../openapi/template/spring
+  </templateDirectory>
+  ...
+</configuration>
+```
+
+Modyfikowanie szablonów: [Link](wiki/Modyfikowanie-szablonów-swagger.codegen.v3)
+
+## Błędy
+Przy generowaniu może się pojawić błąd dotyczący `com.github.jknack.handlebars`
+
+Rozwiązaniem jest dodanie w _plugin_ (obok wersji i nazwy artefaktu) _dependecy_ wskazujący na inną wersje biblioteki.
+
+```xml
+<plugin>
+  ...
+<dependencies>
+    <dependency>
+        <groupId>com.github.jknack</groupId>
+        <artifactId>handlebars</artifactId>
+        <version>4.3.0</version>
+    </dependency>
+</dependencies>
+  ...
+</plugin>
+```
+
+

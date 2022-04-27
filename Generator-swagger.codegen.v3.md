@@ -1,1 +1,44 @@
 # Podstawowa konfiguracja maven-plugin
+
+```xml__
+
+<build>
+        <plugins>
+            <plugin>
+                <groupId>io.swagger.codegen.v3</groupId>
+                <artifactId>swagger-codegen-maven-plugin</artifactId>
+                <version>3.0.33</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <inputSpec>
+                                ${project.basedir}/../../openapi/VatApi.yaml
+                            </inputSpec>
+                            <templateDirectory>
+                                ${project.basedir}/../../openapi/template/spring
+                            </templateDirectory>
+                            <language>spring</language>
+                            <apiPackage>pl.gov.mf.ais.vat.openapi.core.api</apiPackage>
+                            <modelPackage>pl.gov.mf.ais.vat.openapi.core.model</modelPackage>
+                            <supportingFilesToGenerate>
+                                ApiUtil.java
+                            </supportingFilesToGenerate>
+                            <typeMappings>
+                                <typeMapping>Double=java.math.BigDecimal</typeMapping>
+                            </typeMappings>
+                            <configOptions>
+                                <useTags>true</useTags>
+                                <java8>true</java8>
+                                <dateLibrary>java8-localdatetime</dateLibrary>
+                                <delegatePattern>true</delegatePattern>
+                            </configOptions>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+```

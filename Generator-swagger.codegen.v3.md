@@ -82,7 +82,7 @@ Pozwala na modyfikacje szablonów wykorzystywanych przez generator.
 </configuration>
 ```
 
-Modyfikowanie szablonów: [Link](wiki/Modyfikowanie-szablonów-swagger.codegen.v3)
+Modyfikowanie szablonów: [Link](Modyfikowanie-szablonów-swagger.codegen.v3)
 
 ## Błędy
 Przy generowaniu może się pojawić błąd dotyczący `com.github.jknack.handlebars`

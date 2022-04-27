@@ -1,9 +1,9 @@
 # Info
 
 ## Przydatne linki
-| Link | Opis |
+| Opis | Link|
 | --- | --- |
-| https://github.com/swagger-api/swagger-codegen/tree/3.0.0 | Dokumentacja generatora
+| Dokumentacja generatora | https://github.com/swagger-api/swagger-codegen/tree/3.0.0 | 
 
 
 # Konfiguracja maven-plugin

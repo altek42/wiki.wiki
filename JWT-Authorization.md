@@ -119,7 +119,7 @@ public class AppUserDetails implements UserDetails {
 }
 ```
 Klasa zawiera dodatkowe pole `UserEntity` reprezentujące wartość w bazie danych. \
-Posida również na stałe przypisane uprawnienie `ADMIN` w metodzie `getAuthorities()`.
+Posiada również na stałe przypisane uprawnienie `ADMIN` w metodzie `getAuthorities()`.
 
 ## 3. Implementacja interfejsu `UserDetailsService`
 Serwis odpowiadający za dostarczenie `UserDetails`.

@@ -60,7 +60,7 @@ fi
 rabbitmq-server $@
 ```
 
-# Konfiguracja `pom.xml`
+# Konfiguracja
 
 ## Dependency
 ```xml

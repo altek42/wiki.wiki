@@ -1,3 +1,5 @@
 1. [Swagger v3](wiki/Generator-swagger.codegen.v3)
+    - [Modyfikacja szablonów](wiki/Modyfikowanie-szablonów-swagger.codegen.v3)
 2. [JWT Authorization](wiki/JWT-Authorization)
 3. [RabbitMQ](wiki/RabbitMQ)
+4. [Neo4j](wiki/Neo4j)

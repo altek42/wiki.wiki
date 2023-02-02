@@ -3,3 +3,4 @@
 2. [JWT Authorization](wiki/JWT-Authorization)
 3. [RabbitMQ](wiki/RabbitMQ)
 4. [Neo4j](wiki/Neo4j)
+5. [PostgreSQL Notification](wiki/PostgresNotification)
